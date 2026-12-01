@@ -3,6 +3,8 @@ Changelog
 
 1.2.1 (Unreleased)
 ------------------
+- Fix: The reset of the settings could be triggered by a link (now requires a POST request)
+- Fix: The custom name of the "My spaces" menu entry was not escaped
 - Fix: Reviewed French, German, Spanish, Portuguese, Brazilian Portuguese, Italian and Dutch translations (wrong meanings, HumHub terminology, consistent wording and form of address); Traditional Chinese is now actually in Traditional Chinese and Norwegian Nynorsk in Nynorsk (they were copies of Simplified Chinese and Bokmål)
 
 1.2.0 (July 16, 2026)

@@ -7,6 +7,7 @@
  */
 
 use humhub\components\View;
+use humhub\helpers\Html;
 use humhub\modules\menuManager\models\Configuration;
 use humhub\modules\menuManager\models\MenuEntryConfig;
 use humhub\modules\ui\form\widgets\IconPicker;
@@ -28,7 +29,7 @@ $MenuEntryConfigAttributeHints = (new MenuEntryConfig())->attributeHints();
 <?php if ($configurationAttributeLabels[$attribute] ?? null) : ?>
 
     <div class="alert alert-light" role="alert">
-        <h4 style="margin-bottom: 15px;"><strong><?= $configurationAttributeLabels[$attribute] ?></strong></h4>
+        <h4 style="margin-bottom: 15px;"><strong><?= Html::encode($configurationAttributeLabels[$attribute]) ?></strong></h4>
 
         <div class="row">
             <div class="col-lg-3">

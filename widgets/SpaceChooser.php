@@ -29,7 +29,7 @@ class SpaceChooser extends Chooser
 
         $html
             = Icon::get($mySpaceMenuEntryConfig->icon ?: 'dot-circle-o') . '<br>'
-            . ($mySpaceMenuEntryConfig->label ?: Yii::t('SpaceModule.chooser', 'My spaces'));
+            . Html::encode($mySpaceMenuEntryConfig->label ?: Yii::t('SpaceModule.chooser', 'My spaces'));
 
         return Html::tag('div', $html, ['class' => 'no-space']);
     }

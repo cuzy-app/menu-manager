@@ -32,6 +32,8 @@ class ConfigController extends Controller
 
     public function actionReset()
     {
+        $this->forcePostRequest();
+
         /** @var Module $module */
         $module = $this->module;
         $model = $module->getConfiguration();

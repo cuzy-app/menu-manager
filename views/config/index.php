@@ -63,6 +63,7 @@ $module = Yii::$app->getModule('menu-manager');
         <?= Button::danger(Yii::t('MenuManagerModule.config', 'Reset all settings'))
             ->link(['reset'])
             ->confirm()
+            ->options(['data-method' => 'POST'])
             ->sm()
             ->right() ?>
 

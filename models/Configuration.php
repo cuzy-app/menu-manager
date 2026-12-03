@@ -11,7 +11,7 @@ namespace humhub\modules\menuManager\models;
 
 use humhub\components\Module;
 use humhub\components\SettingsManager;
-use humhub\modules\ui\menu\MenuLink;
+use humhub\widgets\menu\MenuLink;
 use humhub\widgets\TopMenu;
 use Yii;
 use yii\base\Model;

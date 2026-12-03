@@ -13,9 +13,8 @@ use Exception;
 use humhub\helpers\ControllerHelper;
 use humhub\libs\WidgetCreateEvent;
 use humhub\modules\classifiedSpace\Module;
-use humhub\modules\enterpriseTheme\widgets\Chooser;
-use humhub\modules\menuManager\widgets\SpaceChooser;
-use humhub\modules\ui\menu\MenuLink;
+use humhub\modules\space\widgets\Chooser;
+use humhub\widgets\menu\MenuLink;
 use humhub\widgets\TopMenu;
 use Yii;
 use yii\base\Event;
@@ -122,14 +121,25 @@ class Events
         }
     }
 
+    /**
+     * Sets the configured label and icon of the space menu's button
+     */
     public static function onSpaceChooserCreate(WidgetCreateEvent $event)
     {
-        // No change to Enterprise Theme Space Chooser
-        if ($event->config['class'] === Chooser::class) {
+        // Another chooser (e.g. the Enterprise Theme's) is left alone
+        if (($event->config['class'] ?? Chooser::class) !== Chooser::class) {
             return;
         }
 
-        // Use Menu Manager Space Chooser to change the name and the icon
-        $event->config['class'] = SpaceChooser::class;
+        /** @var \humhub\modules\menuManager\Module $module */
+        $module = Yii::$app->getModule('menu-manager');
+        $mySpaceMenuEntryConfig = $module->getConfiguration()->getMenuEntryConfig('topMenuSpaceChooser');
+
+        if ($mySpaceMenuEntryConfig->label) {
+            $event->config['label'] = $mySpaceMenuEntryConfig->label;
+        }
+        if ($mySpaceMenuEntryConfig->icon) {
+            $event->config['icon'] = $mySpaceMenuEntryConfig->icon;
+        }
     }
 }

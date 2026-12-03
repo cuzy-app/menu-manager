@@ -4,7 +4,7 @@
  * Menu Manager
  * @link https://github.com/cuzy-app/menu-manager
  * @license https://github.com/cuzy-app/menu-manager/blob/master/docs/LICENCE.md
- * @author [Marc FARRE](https://marc.fun) for [CUZY.app]([REDACTED:CUZY_SEO_SITE])
+ * @author [Marc FARRE](https://marc.fun) for [CUZY.app](https://www.cuzy.app)
  */
 
 namespace humhub\modules\menuManager\tests\codeception\unit;
@@ -12,9 +12,8 @@ namespace humhub\modules\menuManager\tests\codeception\unit;
 use humhub\libs\WidgetCreateEvent;
 use humhub\modules\menuManager\Events;
 use humhub\modules\menuManager\models\MenuEntryConfig;
-use humhub\modules\menuManager\widgets\SpaceChooser;
 use humhub\modules\space\widgets\Chooser;
-use humhub\modules\ui\menu\MenuLink;
+use humhub\widgets\menu\MenuLink;
 use humhub\widgets\TopMenu;
 use Yii;
 use yii\base\Event;
@@ -249,21 +248,34 @@ class EventsTest extends MenuManagerTestCase
         $this->assertTrue((new Chooser())->beforeRun(), 'admin');
     }
 
-    public function testSpaceChooserIsReplacedByTheModuleWidget(): void
+    public function testSpaceChooserGetsTheConfiguredLabelAndIcon(): void
+    {
+        $this->configureEntry('topMenuSpaceChooser', ['label' => 'My communities', 'icon' => 'rocket']);
+        $config = ['class' => Chooser::class];
+
+        Event::trigger(Chooser::class, Chooser::EVENT_CREATE, new WidgetCreateEvent($config));
+
+        $this->assertSame('My communities', $config['label']);
+        $this->assertSame('rocket', $config['icon']);
+    }
+
+    public function testSpaceChooserKeepsTheCoreDefaultsWithoutConfiguration(): void
     {
         $config = ['class' => Chooser::class];
 
         Event::trigger(Chooser::class, Chooser::EVENT_CREATE, new WidgetCreateEvent($config));
 
-        $this->assertSame(SpaceChooser::class, $config['class']);
+        $this->assertArrayNotHasKey('label', $config);
+        $this->assertArrayNotHasKey('icon', $config);
     }
 
     public function testEnterpriseThemeSpaceChooserIsLeftAlone(): void
     {
+        $this->configureEntry('topMenuSpaceChooser', ['label' => 'My communities']);
         $config = ['class' => \humhub\modules\enterpriseTheme\widgets\Chooser::class];
 
         Events::onSpaceChooserCreate(new WidgetCreateEvent($config));
 
-        $this->assertSame(\humhub\modules\enterpriseTheme\widgets\Chooser::class, $config['class']);
+        $this->assertArrayNotHasKey('label', $config);
     }
 }

@@ -18,7 +18,7 @@ class Module extends \humhub\components\Module
     /**
      * @var string defines the icon
      */
-    public $icon = 'circle-o';
+    public $icon = 'circle';
 
     private ?Configuration $_configuration = null;
 

@@ -4,59 +4,60 @@
  * Menu Manager
  * @link https://github.com/cuzy-app/menu-manager
  * @license https://github.com/cuzy-app/menu-manager/blob/master/docs/LICENCE.md
- * @author [Marc FARRE](https://marc.fun) for [CUZY.app]([REDACTED:CUZY_SEO_SITE])
+ * @author [Marc FARRE](https://marc.fun) for [CUZY.app](https://www.cuzy.app)
  */
 
 namespace humhub\modules\menuManager\tests\codeception\unit;
 
 use humhub\modules\menuManager\models\MenuEntryConfig;
-use humhub\modules\menuManager\widgets\SpaceChooser;
-use ReflectionMethod;
+use humhub\modules\space\widgets\Chooser;
+use Yii;
 
+/**
+ * The space menu's button outside a space shows the configured label and icon
+ */
 class SpaceChooserTest extends MenuManagerTestCase
 {
-    private function noSpaceHtml(): string
+    protected function setUp(): void
     {
-        $method = new ReflectionMethod(SpaceChooser::class, 'getNoSpaceHtml');
-        return $method->invoke(new SpaceChooser());
+        parent::setUp();
+        $this->becomeUser('User1');
     }
 
     public function testDefaultLabelAndIcon(): void
     {
-        $html = $this->noSpaceHtml();
+        $html = Chooser::widget();
 
-        $this->assertStringContainsString('class="no-space"', $html);
-        $this->assertStringContainsString('My spaces', $html);
-        $this->assertStringContainsString('fa-dot-circle-o', $html);
+        $this->assertStringContainsString('no-space-label="' . Yii::t('SpaceModule.chooser', 'My Spaces') . '"', $html);
+        $this->assertStringContainsString('ti-circle-dot', $html);
     }
 
     public function testConfiguredLabelAndIcon(): void
     {
         $this->configureEntry('topMenuSpaceChooser', ['label' => 'My communities', 'icon' => 'rocket']);
 
-        $html = $this->noSpaceHtml();
+        $html = Chooser::widget();
 
         $this->assertStringContainsString('My communities', $html);
         $this->assertStringNotContainsString('My spaces', $html);
-        $this->assertStringContainsString('fa-rocket', $html);
-        $this->assertStringNotContainsString('fa-dot-circle-o', $html);
+        $this->assertStringContainsString('ti-rocket', $html);
+        $this->assertStringNotContainsString('ti-circle-dot', $html);
     }
 
     public function testLabelIsEscaped(): void
     {
         $this->configureEntry('topMenuSpaceChooser', ['label' => '<script>alert(1)</script> & co']);
 
-        $html = $this->noSpaceHtml();
+        $html = Chooser::widget();
 
-        $this->assertStringNotContainsString('<script>', $html);
+        $this->assertStringNotContainsString('<script>alert(1)', $html);
         $this->assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt; &amp; co', $html);
     }
 
-    public function testDisplayStateDoesNotChangeTheMarkup(): void
+    public function testNotRenderedWhenHidden(): void
     {
-        // The visibility is handled by Events::onSpaceChooserBeforeRun(), not by the widget
-        $this->configureEntry('topMenuSpaceChooser', ['displayState' => MenuEntryConfig::DISPLAY_STATE_NONE, 'label' => 'Hidden?']);
+        $this->configureEntry('topMenuSpaceChooser', ['displayState' => MenuEntryConfig::DISPLAY_STATE_NONE]);
 
-        $this->assertStringContainsString('Hidden?', $this->noSpaceHtml());
+        $this->assertSame('', Chooser::widget());
     }
 }

@@ -3,8 +3,9 @@ Changelog
 
 1.3.0 (Unreleased)
 ------------------
-- Enh: Compatibility with HumHub 1.20 (content card for the settings, Tabler icons in the icon picker; icons chosen before keep displaying and are saved under their Tabler name on the next save); HumHub 1.19 is no longer supported (use the 1.x versions)
-- Chg: The label and icon of the "My spaces" menu are set through the new options of the HumHub space menu (humhub/humhub#8831) instead of replacing it with the module's own widget
+- Chg: Requires HumHub 1.20
+- Enh: HumHub 1.20 look: settings in a content card, Tabler icons in the icon picker (icons chosen before still work)
+- Chg: A custom label or icon of the "My spaces" menu now keeps HumHub's own space menu and its features
 
 1.2.1 (December 1, 2026)
 ------------------------

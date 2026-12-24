@@ -8,6 +8,7 @@ Top menu items that can be managed:
 - Dashboard
 - People
 - Spaces
+- My spaces (label and icon of the space menu)
 - Classified Space browser
 - Calendar
 - Members Map

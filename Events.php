@@ -12,7 +12,6 @@ namespace humhub\modules\menuManager;
 use Exception;
 use humhub\helpers\ControllerHelper;
 use humhub\libs\WidgetCreateEvent;
-use humhub\modules\classifiedSpace\Module;
 use humhub\modules\space\widgets\Chooser;
 use humhub\widgets\menu\MenuLink;
 use humhub\widgets\TopMenu;
